@@ -1,0 +1,599 @@
+/* --- Visual Breathing Room & Variable Architecture --- */
+:root {
+    --bg-main: #0a0c10;
+    --accent-orange: #ff7a45; /* Clean signature highlight color */
+    --text-pure: #ffffff;
+    --text-dim: #8892b0;
+    --glass-card: rgba(18, 22, 33, 0.5);
+    --border-glass: rgba(255, 255, 255, 0.05);
+    --section-gap: 170px; /* Forces spacious, elegant design flow */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-pure);
+    overflow-x: hidden;
+}
+
+/* Tracking Custom Cursor Micro-Interaction */
+.custom-cursor {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--accent-orange);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.25s, height 0.25s, background-color 0.25s;
+}
+
+/* Non-Congested Fixed Glassmorphism Header */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 28px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(10, 12, 16, 0.75);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.nav-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-pure);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-orange);
+}
+
+/* Uniform Section Spatial Separation styling */
+section {
+    padding: var(--section-gap) 10% 90px 10%;
+    min-height: 100vh;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    margin-bottom: 55px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-orange);
+    border-radius: 4px;
+}
+
+/* Hero Section Structural Grid Grid Space */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 55%;
+}
+
+.hero-content h1 {
+    font-size: 4.2rem;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.highlight {
+    color: var(--accent-orange);
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: var(--text-dim);
+    margin-bottom: 25px;
+}
+
+.hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+    margin-bottom: 45px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: var(--accent-orange);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 35px;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(255, 122, 69, 0.35);
+}
+
+/* Picture Layout Frame Space */
+.hero-image-container {
+    width: 420px;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Update your existing container to look like this */
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--glass-card);
+    border: 2px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 32px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-dim);
+    
+    /* ADD THIS LINE: It chops off any part of the image spilling out */
+    overflow: hidden; 
+}
+
+/* ADD THIS NEW RULE: This targets your physical image directly */
+.avatar-placeholder img {
+    width: 100%;
+    height: 100%;
+    
+    /* This makes the image auto-crop and fill the container perfectly */
+    /* without stretching or losing its aspect ratio */
+    object-fit: cover; 
+    
+    /* If your photo is a bit off-center, you can shift its focal point here */
+    object-position: center top; 
+}
+/* Education Layout Config */
+/* ========================================================================= */
+/* 1. UPDATED EDUCATION SECTION LAYOUT (Spacious & Clean)                     */
+/* ========================================================================= */
+.education-grid {
+    display: grid;
+    /* Automatically handles column wrapping cleanly if screens shrink */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 45px; /* Generous breathing room between your school blocks */
+}
+
+.edu-card {
+    background: var(--glass-card);
+    border: 1px solid var(--border-glass);
+    padding: 45px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s;
+}
+
+.edu-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-orange);
+}
+
+.edu-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(255, 122, 69, 0.12);
+    color: var(--accent-orange);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.edu-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    color: var(--text-pure);
+}
+
+.specialization {
+    color: var(--accent-orange);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.institution {
+    color: var(--text-pure);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    opacity: 0.9;
+}
+
+.edu-details {
+    color: var(--text-dim);
+    line-height: 1.75;
+    font-size: 0.95rem;
+}
+
+
+/* ========================================================================= */
+/* 2. UPDATED 3-PART CATEGORIZED PROJECTS LAYOUT                              */
+/* ========================================================================= */
+.project-category-block {
+    margin-bottom: 75px; /* Creates clean breathing space between domain blocks */
+}
+
+.category-heading {
+    font-size: 1.6rem;
+    color: var(--text-pure);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.category-heading i {
+    color: var(--accent-orange);
+}
+
+/* Updated 2-Column Grid for exactly two projects side-by-side per domain */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 45px; 
+}
+
+.project-card {
+    background: var(--glass-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-orange);
+}
+
+.project-img-placeholder {
+    width: 100%;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.01);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.project-img-placeholder i {
+    font-size: 3.5rem;
+    color: var(--accent-orange);
+}
+
+.project-info {
+    padding: 35px;
+}
+
+.project-info h3 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    color: var(--text-pure);
+}
+
+.project-info p {
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.project-tech span {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    color: var(--text-dim);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+
+/* ========================================================================= */
+/* 3. NEW GITHUB LINK COMPONENT                                              */
+/* ========================================================================= */
+.github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: var(--accent-orange);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease, transform 0.2s;
+}
+
+.github-link:hover {
+    color: var(--text-pure);
+    transform: translateX(4px); /* Interactive slide micro-animation on mouse-over */
+}
+
+.github-link i {
+    font-size: 1.2rem;
+}
+
+/* Certifications Layout Tokens */
+.section-subtitle {
+    color: var(--text-dim);
+    margin-top: -45px;
+    margin-bottom: 55px;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.cert-card {
+    background: var(--glass-card);
+    border: 1px solid var(--border-glass);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+}
+
+.cert-card:hover {
+    background: rgba(255, 122, 69, 0.04);
+    border-color: var(--accent-orange);
+    transform: translateY(-4px);
+}
+
+.cert-icon-wrapper {
+    width: 75px;
+    height: 75px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 22px auto;
+    font-size: 2rem;
+    color: var(--accent-orange);
+}
+
+.cert-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.cert-card p {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin-bottom: 22px;
+}
+
+.view-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-orange);
+}
+
+/* Interactive Pop-Up Window Overlay Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 6, 8, 0.9);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background: #121621;
+    border: 1px solid rgba(255,255,255,0.08);
+    width: 90%;
+    max-width: 580px;
+    padding: 45px;
+    border-radius: 28px;
+    position: relative;
+    transform: translateY(40px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 2.2rem;
+    cursor: pointer;
+}
+
+.modal-body {
+    text-align: center;
+}
+
+.modal-icon-large {
+    font-size: 4.5rem;
+    color: var(--accent-orange);
+    margin-bottom: 25px;
+}
+
+.modal-body h2 {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.modal-body h4 {
+    color: var(--text-dim);
+    margin-bottom: 8px;
+}
+
+.modal-date {
+    font-size: 0.9rem;
+    color: var(--accent-orange);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.modal-desc {
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 35px;
+}
+
+.modal-action-group {
+    display: flex;
+    justify-content: center;
+}
+
+/* Scroll Animations Performance Utility Rules */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* ... (your previous project and github link styles above) ... */
+
+.github-link i {
+    font-size: 1.2rem;
+}
+
+/* ========================================================================= */
+/* PASTE THE FOOTER CSS CODE HERE (At the absolute bottom of style.css)     */
+/* ========================================================================= */
+.portfolio-footer {
+    width: 100%;
+    padding: 40px 0;
+    margin-top: 100px; 
+    background: rgba(15, 23, 42, 0.4); 
+    border-top: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-content p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-socials a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease, transform 0.2s;
+}
+
+.footer-socials a:hover {
+    color: var(--accent-orange);
+    transform: translateY(-2px); 
+}
+
+.footer-socials i {
+    font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
